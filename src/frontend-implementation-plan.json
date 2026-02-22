@@ -1,0 +1,458 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Optimize mobile responsiveness while preserving desktop design",
+  "requirements": [
+    {
+      "id": "REQ-31",
+      "summary": "Add responsive spacing and padding adjustments for mobile devices across all sections",
+      "acceptanceCriteria": [
+        "All sections have appropriate mobile padding (reduced from desktop values)",
+        "Content has adequate breathing room on small screens",
+        "No elements feel cramped or touch the screen edges",
+        "Desktop spacing remains completely unchanged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add mobile-specific utility classes for spacing adjustments (px-4 sm:px-6, py-8 sm:py-12, etc.) to maintain adequate breathing room on screens below 768px while preserving desktop spacing"
+        },
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Apply responsive padding classes to the hero container and content sections to reduce spacing on mobile (py-16 md:py-24, px-4 md:px-8) while maintaining desktop values"
+        },
+        {
+          "path": "frontend/src/components/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Update section container padding with mobile-responsive classes (py-12 md:py-20, px-4 md:px-8) to prevent cramped layouts on small screens"
+        },
+        {
+          "path": "frontend/src/components/ProcessSection.tsx",
+          "operation": "modify",
+          "description": "Apply mobile-optimized spacing to section wrapper and card containers using Tailwind responsive utilities"
+        },
+        {
+          "path": "frontend/src/components/GrandScaleSection.tsx",
+          "operation": "modify",
+          "description": "Adjust section padding and internal content spacing for mobile devices using responsive Tailwind classes"
+        },
+        {
+          "path": "frontend/src/components/CoordinationSection.tsx",
+          "operation": "modify",
+          "description": "Update padding and spacing with mobile-responsive values to ensure content doesn't touch screen edges"
+        },
+        {
+          "path": "frontend/src/components/TestimonialsSection.tsx",
+          "operation": "modify",
+          "description": "Apply mobile-appropriate spacing adjustments to section container and testimonial cards"
+        },
+        {
+          "path": "frontend/src/components/PricingSection.tsx",
+          "operation": "modify",
+          "description": "Update section and card padding with responsive classes for mobile optimization"
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "modify",
+          "description": "Adjust footer padding and internal spacing for mobile screens while maintaining desktop layout"
+        }
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "summary": "Implement responsive typography scaling for all headings and text elements on mobile",
+      "acceptanceCriteria": [
+        "Large headings scale down proportionally for mobile screens",
+        "All text remains readable without horizontal scrolling",
+        "No text overflow occurs on any screen size",
+        "Font hierarchy is maintained on mobile",
+        "Desktop typography remains unchanged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add responsive typography utility classes and mobile-specific font size definitions (text-3xl md:text-5xl, text-xl md:text-2xl, etc.) to ensure proper scaling across breakpoints"
+        },
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Update main heading from text-6xl to responsive classes (text-4xl md:text-6xl) and subtext from text-xl to (text-base md:text-xl) to prevent overflow and maintain readability on mobile"
+        },
+        {
+          "path": "frontend/src/components/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Scale section heading and service card titles using responsive typography classes (text-3xl md:text-5xl for headings, text-lg md:text-xl for card titles)"
+        },
+        {
+          "path": "frontend/src/components/ProcessSection.tsx",
+          "operation": "modify",
+          "description": "Apply responsive font sizing to section heading and process step titles to ensure mobile readability"
+        },
+        {
+          "path": "frontend/src/components/GrandScaleSection.tsx",
+          "operation": "modify",
+          "description": "Update heading and description text with mobile-responsive typography classes"
+        },
+        {
+          "path": "frontend/src/components/CoordinationSection.tsx",
+          "operation": "modify",
+          "description": "Scale heading and description text proportionally for mobile screens"
+        },
+        {
+          "path": "frontend/src/components/TestimonialsSection.tsx",
+          "operation": "modify",
+          "description": "Apply responsive typography to section heading and testimonial text content"
+        },
+        {
+          "path": "frontend/src/components/PricingSection.tsx",
+          "operation": "modify",
+          "description": "Scale pricing card headings, prices, and feature text using responsive classes"
+        },
+        {
+          "path": "frontend/src/components/FinalCTASection.tsx",
+          "operation": "modify",
+          "description": "Update large CTA heading with responsive typography to prevent overflow on mobile"
+        }
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "summary": "Convert all multi-column layouts to single-column stacked layouts on mobile devices",
+      "acceptanceCriteria": [
+        "Hero section stacks text content above the hero image on mobile",
+        "GrandScaleSection and CoordinationSection stack text and images vertically",
+        "All card grids (services, trust, portfolio, testimonials, pricing) display in single column on mobile",
+        "Process section cards stack vertically on mobile",
+        "Desktop multi-column layouts remain unchanged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Change hero layout from flex-row to flex-col on mobile (flex-col lg:flex-row) to stack text content above the hero image, ensuring proper vertical arrangement"
+        },
+        {
+          "path": "frontend/src/components/GrandScaleSection.tsx",
+          "operation": "modify",
+          "description": "Update layout container to stack text and image vertically on mobile (flex-col lg:flex-row) while maintaining side-by-side desktop layout"
+        },
+        {
+          "path": "frontend/src/components/CoordinationSection.tsx",
+          "operation": "modify",
+          "description": "Convert two-column layout to single-column stack on mobile (flex-col lg:flex-row) to properly display image and text content vertically"
+        },
+        {
+          "path": "frontend/src/components/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Change service card grid from three columns to single column on mobile (grid-cols-1 md:grid-cols-3) to stack cards vertically"
+        },
+        {
+          "path": "frontend/src/components/TrustSection.tsx",
+          "operation": "modify",
+          "description": "Update trust card grid to single column on mobile (grid-cols-1 md:grid-cols-2 lg:grid-cols-4) for proper vertical stacking"
+        },
+        {
+          "path": "frontend/src/components/ProcessSection.tsx",
+          "operation": "modify",
+          "description": "Convert process cards grid to single column on mobile (grid-cols-1 md:grid-cols-3) to stack steps vertically"
+        },
+        {
+          "path": "frontend/src/components/PortfolioGallery.tsx",
+          "operation": "modify",
+          "description": "Update portfolio grid to single column on mobile (grid-cols-1 sm:grid-cols-2 lg:grid-cols-3) to stack images vertically"
+        },
+        {
+          "path": "frontend/src/components/TestimonialsSection.tsx",
+          "operation": "modify",
+          "description": "Change testimonials grid to single column on mobile (grid-cols-1 lg:grid-cols-3) for vertical card stacking"
+        },
+        {
+          "path": "frontend/src/components/PricingSection.tsx",
+          "operation": "modify",
+          "description": "Update pricing cards grid to single column on mobile (grid-cols-1 lg:grid-cols-3) to stack packages vertically"
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "modify",
+          "description": "Convert footer columns to single-column stack on mobile (grid-cols-1 md:grid-cols-4) for proper vertical arrangement of footer sections"
+        }
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "summary": "Implement proportional image resizing for mobile devices to ensure proper fit without distortion",
+      "acceptanceCriteria": [
+        "All images scale down proportionally on mobile",
+        "Images maintain aspect ratios",
+        "No horizontal overflow from images",
+        "Purple gradient overlays remain properly positioned on mobile",
+        "Desktop image sizes remain unchanged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Update hero image container with responsive width classes (w-full lg:w-1/2) and ensure image uses object-fit properties to maintain aspect ratio and prevent distortion on mobile. Verify purple gradient overlay positioning works on all screen sizes. Image path: frontend/public/assets/generated/hero-event.dim_1200x800.png"
+        },
+        {
+          "path": "frontend/src/components/GrandScaleSection.tsx",
+          "operation": "modify",
+          "description": "Apply responsive sizing to section image container and ensure purple overlay scales proportionally with the image on mobile. Image path: frontend/public/assets/generated/stage-production.dim_800x600.png"
+        },
+        {
+          "path": "frontend/src/components/CoordinationSection.tsx",
+          "operation": "modify",
+          "description": "Update image container with mobile-responsive width classes and maintain purple gradient overlay positioning on all screen sizes. Image path: frontend/public/assets/generated/coordination-dashboard.dim_800x600.png"
+        },
+        {
+          "path": "frontend/src/components/PortfolioGallery.tsx",
+          "operation": "modify",
+          "description": "Ensure all six portfolio images scale proportionally on mobile using object-cover and responsive container classes. Maintain gradient overlays and aspect ratios. Image paths: frontend/public/assets/generated/wedding-decor.dim_800x600.png, frontend/public/assets/generated/stage-lighting.dim_800x600.png, frontend/public/assets/generated/destination-mandap.dim_800x600.png, frontend/public/assets/generated/corporate-event.dim_800x600.png, frontend/public/assets/generated/engagement-setup.dim_800x600.png, frontend/public/assets/generated/luxury-party.dim_800x600.png"
+        },
+        {
+          "path": "frontend/src/components/TrustLogosSection.tsx",
+          "operation": "modify",
+          "description": "Apply responsive sizing to partner logo images to prevent overflow on mobile while maintaining aspect ratios. Image paths: frontend/public/assets/generated/logo-venue.dim_120x60.png, frontend/public/assets/generated/logo-decor.dim_120x60.png, frontend/public/assets/generated/logo-production.dim_120x60.png, frontend/public/assets/generated/logo-catering.dim_120x60.png"
+        }
+      ]
+    },
+    {
+      "id": "REQ-35",
+      "summary": "Make all buttons full-width on mobile devices with adequate tap target sizes",
+      "acceptanceCriteria": [
+        "All CTA buttons are full-width on mobile screens",
+        "Buttons have minimum 48px height for easy tapping",
+        "Button text remains centered and readable",
+        "Purple gradient styling and glow effects are preserved",
+        "Desktop button widths remain unchanged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Update both CTA buttons to be full-width on mobile (w-full sm:w-auto) and ensure minimum height of 48px (min-h-[48px]) for proper tap targets while maintaining desktop inline width"
+        },
+        {
+          "path": "frontend/src/components/GrandScaleSection.tsx",
+          "operation": "modify",
+          "description": "Apply full-width styling to CTA button on mobile (w-full md:w-auto) with minimum 48px height for accessibility"
+        },
+        {
+          "path": "frontend/src/components/CoordinationSection.tsx",
+          "operation": "modify",
+          "description": "Update CTA button to full-width on mobile with adequate tap target size while preserving purple gradient and glow effects"
+        },
+        {
+          "path": "frontend/src/components/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Apply full-width responsive classes to service card CTA buttons on mobile (w-full md:w-auto min-h-[48px])"
+        },
+        {
+          "path": "frontend/src/components/PricingSection.tsx",
+          "operation": "modify",
+          "description": "Update pricing card CTA buttons to be full-width on mobile with minimum 48px height for proper touch interaction"
+        },
+        {
+          "path": "frontend/src/components/FinalCTASection.tsx",
+          "operation": "modify",
+          "description": "Apply full-width styling to final CTA button on mobile while maintaining purple gradient background and glow effects"
+        },
+        {
+          "path": "frontend/src/components/Navbar.tsx",
+          "operation": "modify",
+          "description": "Update navbar CTA button to full-width within mobile menu context with adequate tap target size"
+        }
+      ]
+    },
+    {
+      "id": "REQ-36",
+      "summary": "Optimize card spacing and readability on mobile devices by adjusting gap sizes and padding",
+      "acceptanceCriteria": [
+        "Cards have appropriate spacing between them on mobile",
+        "Card internal padding is optimized for mobile screens",
+        "Card content remains readable and well-structured",
+        "Glassmorphism effects and purple glow borders are preserved",
+        "Desktop card spacing remains unchanged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Adjust grid gap between service cards for mobile (gap-6 md:gap-8) and optimize internal card padding (p-6 md:p-8) to improve mobile readability while preserving glassmorphism and purple glow effects"
+        },
+        {
+          "path": "frontend/src/components/TrustSection.tsx",
+          "operation": "modify",
+          "description": "Update trust card grid gap for mobile spacing (gap-4 md:gap-6) and adjust internal card padding to optimize mobile layout"
+        },
+        {
+          "path": "frontend/src/components/ProcessSection.tsx",
+          "operation": "modify",
+          "description": "Optimize process card spacing and internal padding for mobile devices (gap-6 md:gap-8, p-6 md:p-8) while maintaining card styling"
+        },
+        {
+          "path": "frontend/src/components/TestimonialsSection.tsx",
+          "operation": "modify",
+          "description": "Adjust testimonial card gap and internal padding for mobile readability (gap-6 md:gap-8) while preserving glassmorphism effects"
+        },
+        {
+          "path": "frontend/src/components/PricingSection.tsx",
+          "operation": "modify",
+          "description": "Optimize pricing card spacing and padding for mobile screens, ensuring adequate gap between cards and readable internal content"
+        },
+        {
+          "path": "frontend/src/components/PortfolioGallery.tsx",
+          "operation": "modify",
+          "description": "Adjust portfolio grid gap for mobile spacing (gap-4 md:gap-6) to ensure proper spacing between images"
+        }
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "summary": "Fix text and element alignment issues on mobile devices to ensure proper centering",
+      "acceptanceCriteria": [
+        "Section headings are properly aligned on mobile",
+        "Card content alignment is consistent",
+        "Footer columns stack with proper alignment",
+        "No misaligned text or elements on mobile",
+        "Desktop alignment remains unchanged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Ensure hero text content is properly centered on mobile (text-center lg:text-left) and buttons are aligned correctly in stacked layout"
+        },
+        {
+          "path": "frontend/src/components/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Verify section heading alignment on mobile (text-center) and ensure service card content is properly aligned within each card"
+        },
+        {
+          "path": "frontend/src/components/ProcessSection.tsx",
+          "operation": "modify",
+          "description": "Fix any misalignment in process card content and ensure consistent text alignment across mobile screens"
+        },
+        {
+          "path": "frontend/src/components/GrandScaleSection.tsx",
+          "operation": "modify",
+          "description": "Ensure text content alignment is proper when stacked on mobile (text-center md:text-left)"
+        },
+        {
+          "path": "frontend/src/components/CoordinationSection.tsx",
+          "operation": "modify",
+          "description": "Fix text alignment for mobile stacked layout to ensure content is properly centered or left-aligned as appropriate"
+        },
+        {
+          "path": "frontend/src/components/TestimonialsSection.tsx",
+          "operation": "modify",
+          "description": "Ensure testimonial card content is properly aligned on mobile with consistent text centering"
+        },
+        {
+          "path": "frontend/src/components/PricingSection.tsx",
+          "operation": "modify",
+          "description": "Fix pricing card content alignment on mobile to ensure consistent layout and readability"
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "modify",
+          "description": "Ensure footer columns stack with proper alignment on mobile (text-center md:text-left) and all footer elements are consistently aligned"
+        }
+      ]
+    },
+    {
+      "id": "REQ-38",
+      "summary": "Implement a clean mobile-responsive hamburger menu for the Navbar component",
+      "acceptanceCriteria": [
+        "Hamburger menu icon appears on mobile screens",
+        "Mobile menu opens with smooth animation",
+        "All navigation links are accessible in mobile menu",
+        "Mobile menu uses dark background with purple accents",
+        "Desktop navbar remains unchanged with horizontal navigation",
+        "Smooth scroll functionality works from mobile menu",
+        "Menu closes when a link is clicked"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Navbar.tsx",
+          "operation": "modify",
+          "description": "Add hamburger menu icon (three horizontal lines) that appears on screens below 768px. Implement mobile menu overlay with smooth slide-in animation from the right or top. Include all navigation links in the mobile menu with proper spacing and dark background with purple accents. Add state management to toggle menu open/close. Ensure mobile menu closes when a navigation link is clicked. Maintain smooth scroll functionality for all navigation links. Keep desktop horizontal navigation completely unchanged. Preserve the navbar's scroll-triggered styling changes on mobile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-39",
+      "summary": "Ensure all scroll animations remain smooth and performant on mobile devices",
+      "acceptanceCriteria": [
+        "Fade-up animations trigger correctly on mobile",
+        "Purple glow pulse animations perform smoothly",
+        "Card hover effects work properly on mobile touch",
+        "No janky animations or layout shifts on mobile",
+        "Intersection Observer animations work reliably on mobile",
+        "Desktop animations remain unchanged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Review and optimize fade-up, glow-pulse, and float animation definitions for mobile performance. Ensure animations use GPU-accelerated properties (transform, opacity) and consider adding will-change hints for mobile optimization. Add mobile-specific animation duration adjustments if needed to prevent janky animations on lower-powered devices."
+        },
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Verify IntersectionObserver-based animations trigger correctly on mobile and animation delays work properly on smaller screens"
+        },
+        {
+          "path": "frontend/src/components/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Ensure service card hover effects work properly on mobile touch interactions and IntersectionObserver animations perform smoothly"
+        },
+        {
+          "path": "frontend/src/components/ProcessSection.tsx",
+          "operation": "modify",
+          "description": "Test process card animations on mobile to ensure no layout shifts or performance issues during scroll-triggered fade-in"
+        },
+        {
+          "path": "frontend/src/components/PortfolioGallery.tsx",
+          "operation": "modify",
+          "description": "Verify staggered portfolio image animations work smoothly on mobile and hover effects trigger properly on touch devices"
+        },
+        {
+          "path": "frontend/src/components/TestimonialsSection.tsx",
+          "operation": "modify",
+          "description": "Ensure testimonial fade-in animations perform smoothly on mobile without causing jank or layout shifts"
+        },
+        {
+          "path": "frontend/src/components/TrustSection.tsx",
+          "operation": "modify",
+          "description": "Test trust card animations and purple glow effects on mobile for smooth performance"
+        },
+        {
+          "path": "frontend/src/components/PricingSection.tsx",
+          "operation": "modify",
+          "description": "Verify pricing card animations and featured card glow-pulse effect work smoothly on mobile devices"
+        }
+      ]
+    },
+    {
+      "id": "REQ-40",
+      "summary": "Position the floating WhatsApp button responsively for mobile devices",
+      "acceptanceCriteria": [
+        "WhatsApp button remains fixed and accessible on mobile",
+        "Button does not overlap important mobile content",
+        "Button maintains purple glow styling on mobile",
+        "Desktop WhatsApp button positioning remains unchanged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/WhatsAppButton.tsx",
+          "operation": "modify",
+          "description": "Update fixed positioning with responsive values (bottom-4 md:bottom-8, right-4 md:right-8) to ensure the WhatsApp button remains accessible on mobile without overlapping critical content. Maintain purple glow styling and ensure button size is appropriate for mobile touch targets. Keep desktop positioning unchanged."
+        }
+      ]
+    }
+  ]
+}

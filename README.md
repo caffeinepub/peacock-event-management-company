@@ -1,2 +1,3 @@
-# peacock-event-management-company
-Exported from Caffeine project: Peacock Event Management Company
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

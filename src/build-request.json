@@ -1,0 +1,233 @@
+{
+  "kind": "build_request",
+  "title": "Optimize mobile responsiveness while preserving desktop design",
+  "projectName": "Peacock Event Management",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-31",
+      "text": "Add responsive spacing and padding adjustments for mobile devices (screens below 768px) across all sections to prevent cramped layouts while maintaining the premium dark aesthetic",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "Improve spacing and padding for small screens"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All sections have appropriate mobile padding (reduced from desktop values)",
+        "Content has adequate breathing room on small screens",
+        "No elements feel cramped or touch the screen edges",
+        "Desktop spacing remains completely unchanged"
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "text": "Implement responsive typography scaling for all headings and text elements on mobile devices to ensure proper readability without overflow",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "Ensure headings scale properly on mobile",
+          "Prevent text overflow or cramped sections"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Large headings scale down proportionally for mobile screens",
+        "All text remains readable without horizontal scrolling",
+        "No text overflow occurs on any screen size",
+        "Font hierarchy is maintained on mobile",
+        "Desktop typography remains unchanged"
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "text": "Convert all multi-column layouts to single-column stacked layouts on mobile devices, including hero section, GrandScaleSection, CoordinationSection, and all grid-based sections",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "Stack columns vertically for mobile"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section stacks text content above the hero image on mobile",
+        "GrandScaleSection and CoordinationSection stack text and images vertically",
+        "All card grids (services, trust, portfolio, testimonials, pricing) display in single column on mobile",
+        "Process section cards stack vertically on mobile",
+        "Desktop multi-column layouts remain unchanged"
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "text": "Implement proportional image resizing for mobile devices to ensure all images (hero images, portfolio gallery, section images) fit properly within mobile viewports without distortion",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "Resize images proportionally"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All images scale down proportionally on mobile",
+        "Images maintain aspect ratios",
+        "No horizontal overflow from images",
+        "Purple gradient overlays remain properly positioned on mobile",
+        "Desktop image sizes remain unchanged"
+      ]
+    },
+    {
+      "id": "REQ-35",
+      "text": "Make all buttons full-width on mobile devices with adequate tap target sizes (minimum 48px height) for improved usability",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "Ensure buttons are full-width and easy to tap"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All CTA buttons are full-width on mobile screens",
+        "Buttons have minimum 48px height for easy tapping",
+        "Button text remains centered and readable",
+        "Purple gradient styling and glow effects are preserved",
+        "Desktop button widths remain unchanged"
+      ]
+    },
+    {
+      "id": "REQ-36",
+      "text": "Optimize card spacing and readability on mobile devices by adjusting gap sizes between cards and internal card padding for all card-based sections",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "Improve card spacing and readability"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cards have appropriate spacing between them on mobile",
+        "Card internal padding is optimized for mobile screens",
+        "Card content remains readable and well-structured",
+        "Glassmorphism effects and purple glow borders are preserved",
+        "Desktop card spacing remains unchanged"
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "text": "Fix text and element alignment issues on mobile devices to ensure all content is properly centered or aligned according to design intent",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "Fix alignment issues"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Section headings are properly aligned on mobile",
+        "Card content alignment is consistent",
+        "Footer columns stack with proper alignment",
+        "No misaligned text or elements on mobile",
+        "Desktop alignment remains unchanged"
+      ]
+    },
+    {
+      "id": "REQ-38",
+      "text": "Implement a clean mobile-responsive hamburger menu for the Navbar component that toggles a mobile menu overlay while maintaining the purple theme and smooth animations",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "Optimize navbar for mobile (clean hamburger menu)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hamburger menu icon appears on mobile screens",
+        "Mobile menu opens with smooth animation",
+        "All navigation links are accessible in mobile menu",
+        "Mobile menu uses dark background with purple accents",
+        "Desktop navbar remains unchanged with horizontal navigation",
+        "Smooth scroll functionality works from mobile menu",
+        "Menu closes when a link is clicked"
+      ]
+    },
+    {
+      "id": "REQ-39",
+      "text": "Ensure all scroll animations (fade-up, glow-pulse, card hover effects) remain smooth and performant on mobile devices without causing layout shifts or performance issues",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "Maintain smooth scroll and animations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Fade-up animations trigger correctly on mobile",
+        "Purple glow pulse animations perform smoothly",
+        "Card hover effects work properly on mobile touch",
+        "No janky animations or layout shifts on mobile",
+        "Intersection Observer animations work reliably on mobile",
+        "Desktop animations remain unchanged"
+      ]
+    },
+    {
+      "id": "REQ-40",
+      "text": "Position the floating WhatsApp button responsively for mobile devices to ensure it remains accessible without blocking content",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "The desktop version must remain untouched",
+          "Focus only on mobile layout adjustments"
+        ]
+      },
+      "acceptanceCriteria": [
+        "WhatsApp button remains fixed and accessible on mobile",
+        "Button does not overlap important mobile content",
+        "Button maintains purple glow styling on mobile",
+        "Desktop WhatsApp button positioning remains unchanged"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do NOT change the design style, colors, or visual theme",
+    "Do NOT remove or replace any elements",
+    "Do NOT change the purple (#7C3AED, #A855F7) and deep black (#0D0D12) color scheme",
+    "Do NOT modify layout structure, fonts, or visual theme",
+    "Keep the premium dark aesthetic exactly the same",
+    "The desktop version must remain completely untouched",
+    "Preserve all glassmorphism effects and purple glow styling",
+    "Maintain all existing animations and smooth scroll functionality"
+  ],
+  "nonGoals": [
+    "Redesigning any visual elements",
+    "Changing color schemes or typography",
+    "Modifying desktop layouts or styling",
+    "Adding new features or functionality",
+    "Changing the overall structure of sections",
+    "Altering the premium luxury aesthetic"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

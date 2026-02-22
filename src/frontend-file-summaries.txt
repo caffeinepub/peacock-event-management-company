@@ -1,0 +1,20 @@
+{
+  "frontend/src/App.tsx": "Main application component with single-page scroll layout featuring Hero, Trust Logos, Services, Grand-Scale Production, Coordination, Process, Testimonials, Final CTA, Footer sections with purple gradient background effects and floating WhatsApp button.",
+  "frontend/src/components/Navbar.tsx": "Sticky navigation bar with mobile-responsive hamburger menu, smooth scroll functionality, glassmorphism styling, and purple accent hover effects with full-width mobile CTA button.",
+  "frontend/src/components/HeroSection.tsx": "Mobile-responsive hero section with stacked layout on mobile, scaled typography, full-width buttons, and large event image with purple lighting overlay.",
+  "frontend/src/components/TrustSection.tsx": "Mobile-responsive trust section with single-column mobile grid, scaled typography, and four glassmorphism cards with optimized spacing.",
+  "frontend/src/components/ServicesSection.tsx": "Mobile-responsive services section with single-column mobile grid, scaled headings, and three glassmorphism cards with optimized padding.",
+  "frontend/src/components/ProcessSection.tsx": "Mobile-responsive process section with single-column mobile grid, scaled typography, and three horizontal cards with optimized spacing.",
+  "frontend/src/components/PortfolioGallery.tsx": "Mobile-responsive portfolio gallery with single-column mobile grid, proportionally scaled images, and optimized spacing between items.",
+  "frontend/src/components/TestimonialsSection.tsx": "Mobile-responsive testimonials section with single-column mobile grid, scaled typography, and three glassmorphism cards with optimized padding.",
+  "frontend/src/components/PricingSection.tsx": "Mobile-responsive pricing section with single-column mobile grid, scaled typography, full-width CTA buttons, and optimized card spacing.",
+  "frontend/src/components/FAQSection.tsx": "FAQ section with accordion-style component displaying 4 common questions, gold glow on active items, and smooth expand/collapse animations.",
+  "frontend/src/components/FinalCTASection.tsx": "Mobile-responsive final CTA section with scaled typography, full-width button on mobile, and optimized padding for small screens.",
+  "frontend/src/components/Footer.tsx": "Mobile-responsive footer with single-column mobile grid, centered alignment on mobile, and stacked footer sections with optimized spacing.",
+  "frontend/src/components/WhatsAppButton.tsx": "Mobile-responsive floating WhatsApp button with adjusted positioning for mobile devices and optimized size for touch targets.",
+  "frontend/src/index.css": "Global styles with purple/violet color system, custom animations including mobile fade-in, and custom scrollbar styling with purple theme.",
+  "frontend/tailwind.config.js": "Tailwind configuration with purple theme colors (deepBlack #0D0D12, darkGlass #151520, royalPurple #7C3AED, softViolet #A855F7, softBlue #4F46E5, lightGray #B3B3B3), enhanced border radius, and purple glow shadow utilities.",
+  "frontend/src/components/TrustLogosSection.tsx": "Mobile-responsive trust logos section with 2-column mobile grid displaying four grayscale partner categories with fade-up animation.",
+  "frontend/src/components/GrandScaleSection.tsx": "Mobile-responsive two-column section that stacks vertically on mobile with centered text, scaled typography, and full-width CTA button.",
+  "frontend/src/components/CoordinationSection.tsx": "Mobile-responsive reversed layout section that stacks vertically on mobile with centered text, scaled typography, and full-width CTA button."
+}

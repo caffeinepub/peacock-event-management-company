@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 1.5rem;
+        
+        /* Deep Black Background */
+        --deep-black: 0.05 0 0;
+        --dark-glass: 0.09 0.01 270;
+        
+        /* Purple & Violet Accents */
+        --royal-purple: 0.60 0.25 280;
+        --soft-violet: 0.70 0.22 290;
+        --soft-blue: 0.58 0.20 265;
+        
+        /* Text Colors */
+        --light-gray: 0.72 0.01 0;
+        
+        /* Default theme tokens */
+        --background: var(--deep-black);
+        --foreground: 0.98 0 0;
+        --card: var(--dark-glass);
+        --card-foreground: 0.98 0 0;
+        --popover: var(--dark-glass);
+        --popover-foreground: 0.98 0 0;
+        --primary: var(--royal-purple);
+        --primary-foreground: 0.98 0 0;
+        --secondary: 0.20 0.02 270;
+        --secondary-foreground: 0.98 0 0;
+        --muted: 0.20 0.02 270;
+        --muted-foreground: var(--light-gray);
+        --accent: var(--royal-purple);
+        --accent-foreground: 0.98 0 0;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.98 0 0;
+        --border: 1 0 0 / 10%;
+        --input: 1 0 0 / 15%;
+        --ring: var(--royal-purple);
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-deepBlack text-foreground antialiased;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer utilities {
+    /* Fade up animation */
+    .fade-up {
+        animation: fadeUp 1s ease-out forwards;
+    }
+    
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* Fade in animation for mobile menu */
+    .animate-fade-in {
+        animation: fadeIn 0.3s ease-out forwards;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    
+    /* Purple glow pulse animation */
+    .animate-glow-pulse {
+        animation: glowPulse 3s ease-in-out infinite;
+    }
+    
+    @keyframes glowPulse {
+        0%, 100% {
+            box-shadow: 0 0 20px oklch(var(--royal-purple) / 0.3), 0 0 40px oklch(var(--soft-violet) / 0.2);
+        }
+        50% {
+            box-shadow: 0 0 40px oklch(var(--royal-purple) / 0.5), 0 0 60px oklch(var(--soft-violet) / 0.3);
+        }
+    }
+    
+    /* Float animation for WhatsApp button */
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+    
+    /* Slow pulse for decorative elements */
+    .animate-pulse-slow {
+        animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: oklch(var(--deep-black));
+}
+
+::-webkit-scrollbar-thumb {
+    background: oklch(var(--royal-purple) / 0.3);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--royal-purple) / 0.5);
+}
+
+/* Selection color */
+::selection {
+    background: oklch(var(--royal-purple) / 0.3);
+    color: white;
+}
